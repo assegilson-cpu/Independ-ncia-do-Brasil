@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo da Forca - Independência do Brasil</title>
+
+<style>
+    body{
+        margin:0;
+        font-family:Arial, Helvetica, sans-serif;
+        background:linear-gradient(to bottom,#dff6ff,#ffffff);
+        text-align:center;
+    }
+
+    header{
+        background:#0b7a3b;
+        color:white;
+        padding:20px;
+        font-size:32px;
+        font-weight:bold;
+        box-shadow:0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .container{
+        max-width:1000px;
+        margin:auto;
+        padding:20px;
+    }
+
+    .imagem{
+        width:220px;
+        height:220px;
+        object-fit:contain;
+        border:5px solid #f4b400;
+        border-radius:20px;
+        background:white;
+        padding:10px;
+        box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .nome-pictograma{
+        margin-top:10px;
+        font-size:26px;
+        color:#0b7a3b;
+        font-weight:bold;
+    }
+
+    .palavra{
+        margin:30px 0;
+        font-size:42px;
+        letter-spacing:10px;
+        font-weight:bold;
+        color:#123;
+    }
+
+    .teclado{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(55px,1fr));
+        gap:10px;
+        max-width:850px;
+        margin:auto;
+    }
+
+    .tecla{
+        padding:15px;
+        font-size:22px;
+        font-weight:bold;
+        border:none;
+        border-radius:12px;
+        background:#0b7a3b;
+        color:white;
+        cursor:pointer;
+        transition:0.2s;
+    }
+
+    .tecla:hover{
+        background:#095f2d;
+        transform:scale(1.05);
+    }
+
+    .tecla:disabled{
+        background:gray;
+        cursor:not-allowed;
+    }
+
+    .forca{
+        margin:20px auto;
+        width:220px;
+        height:260px;
+        position:relative;
+    }
+
+    .poste{
+        position:absolute;
+        background:#5c3b1e;
+    }
+
+    .base{
+        width:140px;
+        height:10px;
+        bottom:0;
+        left:20px;
+    }
+
+    .vertical{
+        width:10px;
+        height:230px;
+        left:40px;
+        bottom:0;
+    }
+
+    .topo{
+        width:100px;
+        height:10px;
+        left:40px;
+        top:10px;
+    }
+
+    .corda{
+        width:4px;
+        height:35px;
+        left:136px;
+        top:20px;
+        background:#222;
+        position:absolute;
+    }
+
+    .parte{
+        position:absolute;
+        display:none;
+    }
+
+    .cabeca{
+        width:45px;
+        height:45px;
+        border:5px solid #000;
+        border-radius:50%;
+        top:55px;
+        left:115px;
+    }
+
+    .corpo{
+        width:5px;
+        height:70px;
+        background:#000;
+        top:100px;
+        left:137px;
+    }
+
+    .bracoE{
+        width:45px;
+        height:5px;
+        background:#000;
+        top:120px;
+        left:95px;
+        transform:rotate(-30deg);
+    }
+
+    .bracoD{
+        width:45px;
+        height:5px;
+        background:#000;
+        top:120px;
+        left:137px;
+        transform:rotate(30deg);
+    }
+
+    .pernaE{
+        width:45px;
+        height:5px;
+        background:#000;
+        top:185px;
+        left:100px;
+        transform:rotate(-35deg);
+    }
+
+    .pernaD{
+        width:45px;
+        height:5px;
+        background:#000;
+        top:185px;
+        left:133px;
+        transform:rotate(35deg);
+    }
+
+    .mensagem{
+        margin-top:20px;
+        font-size:28px;
+        font-weight:bold;
+        color:#c62828;
+    }
+
+    .botao-audio{
+        margin-top:10px;
+        background:#f4b400;
+        border:none;
+        padding:12px 20px;
+        border-radius:12px;
+        font-size:18px;
+        font-weight:bold;
+        cursor:pointer;
+    }
+
+    .botao-audio:hover{
+        background:#d99b00;
+    }
+
+    .voltar{
+        margin:30px;
+    }
+
+    .voltar a{
+        text-decoration:none;
+        background:#0b7a3b;
+        color:white;
+        padding:15px 25px;
+        border-radius:12px;
+        font-weight:bold;
+    }
+</style>
+</head>
+
+<body>
+
+<header>Jogo da Forca - Independência do Brasil</header>
+
+<div class="container">
+
+    <img id="imagem" class="imagem" src="" alt="Pictograma">
+
+    <div class="nome-pictograma" id="tituloPictograma"></div>
+
+    <button class="botao-audio" onclick="falarPalavra()">
+        🔊 Ouvir Palavra
+    </button>
+
+    <div class="forca">
+        <div class="poste base"></div>
+        <div class="poste vertical"></div>
+        <div class="poste topo"></div>
+        <div class="corda"></div>
+
+        <div class="parte cabeca"></div>
+        <div class="parte corpo"></div>
+        <div class="parte bracoE"></div>
+        <div class="parte bracoD"></div>
+        <div class="parte pernaE"></div>
+        <div class="parte pernaD"></div>
+    </div>
+
+    <div class="palavra" id="palavra"></div>
+
+    <div class="teclado" id="teclado"></div>
+
+    <div class="mensagem" id="mensagem"></div>
+
+</div>
+
+<div class="voltar">
+    <a href="index.html">⬅ Voltar para Index</a>
+</div>
+
+<script>
+
+const palavras = [
+
+{nome:"BRASIL", imagem:"img (1).png"},
+{nome:"CARAVELA", imagem:"img (2).png"},
+{nome:"IMPERIO", imagem:"img (3).png"},
+{nome:"DOM PEDRO", imagem:"img (4).png"},
+{nome:"SOLDADOS", imagem:"img (5).png"},
+{nome:"IMPERADOR", imagem:"img (6).png"},
+{nome:"ACORDO", imagem:"img (7).png"},
+{nome:"SINO", imagem:"img (8).png"},
+{nome:"DOCUMENTO", imagem:"img (9).png"},
+{nome:"SEPARACAO", imagem:"img (10).png"},
+{nome:"PALACIO", imagem:"img (11).png"},
+{nome:"BANDEIRA", imagem:"img (12).png"},
+{nome:"ARARA", imagem:"img (13).png"},
+{nome:"NAPOLEAO", imagem:"img (14).png"},
+{nome:"RAINHA", imagem:"img (15).png"},
+{nome:"JOSE BONIFACIO", imagem:"img (16).png"},
+{nome:"BANDEIRA IMPERIAL", imagem:"img (17).png"},
+{nome:"COROA", imagem:"img (18).png"},
+{nome:"CETRO", imagem:"img (19).png"},
+{nome:"PORTUGAL", imagem:"img (20).png"},
+{nome:"EXERCITO", imagem:"img (21).png"},
+{nome:"INDEPENDENCIA", imagem:"img (22).png"},
+{nome:"CANHAO", imagem:"img (23).png"},
+{nome:"FOGOS", imagem:"img (24).png"},
+{nome:"SOL", imagem:"img (25).png"}
+
+];
+
+const partes = document.querySelectorAll(".parte");
+
+let palavraAtual = "";
+let palavraOculta = [];
+let erros = 0;
+
+function iniciarRodada(){
+
+    erros = 0;
+
+    partes.forEach(p => p.style.display = "none");
+
+    document.getElementById("mensagem").innerHTML = "";
+
+    const sorteio = palavras[Math.floor(Math.random()*palavras.length)];
+
+    palavraAtual = sorteio.nome.toUpperCase();
+
+    document.getElementById("imagem").src = sorteio.imagem;
+
+    document.getElementById("tituloPictograma").innerHTML = sorteio.nome;
+
+    palavraOculta = [];
+
+    for(let letra of palavraAtual){
+        if(letra === " "){
+            palavraOculta.push(" ");
+        }else{
+            palavraOculta.push("_");
+        }
+    }
+
+    atualizarPalavra();
+
+    criarTeclado();
+
+    falar("Novo jogo. Palavra: " + sorteio.nome);
+}
+
+function atualizarPalavra(){
+    document.getElementById("palavra").innerHTML = palavraOculta.join(" ");
+}
+
+function criarTeclado(){
+
+    const letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    const teclado = document.getElementById("teclado");
+
+    teclado.innerHTML = "";
+
+    for(let letra of letras){
+
+        const botao = document.createElement("button");
+
+        botao.className = "tecla";
+
+        botao.innerHTML = letra;
+
+        botao.onclick = () => verificarLetra(letra, botao);
+
+        teclado.appendChild(botao);
+    }
+}
+
+function verificarLetra(letra, botao){
+
+    botao.disabled = true;
+
+    falar(letra);
+
+    let acertou = false;
+
+    for(let i=0; i<palavraAtual.length; i++){
+
+        if(palavraAtual[i] === letra){
+
+            palavraOculta[i] = letra;
+
+            acertou = true;
+        }
+    }
+
+    atualizarPalavra();
+
+    if(acertou){
+
+        falar("Acertou");
+
+        verificarVitoria();
+
+    }else{
+
+        erros++;
+
+        partes[erros-1].style.display = "block";
+
+        falar("Errou");
+
+        if(erros === 6){
+
+            falar("Fim de jogo");
+
+            document.getElementById("mensagem").innerHTML =
+            "😢 Você perdeu!";
+
+            setTimeout(() => {
+                iniciarRodada();
+            }, 3500);
+        }
+    }
+}
+
+function verificarVitoria(){
+
+    if(!palavraOculta.includes("_")){
+
+        document.getElementById("mensagem").innerHTML =
+        "🎉 Parabéns!";
+
+        falar("Parabéns! Você venceu!");
+
+        setTimeout(() => {
+            iniciarRodada();
+        }, 3500);
+    }
+}
+
+function falar(texto){
+
+    const voz = new SpeechSynthesisUtterance(texto);
+
+    voz.lang = "pt-BR";
+
+    voz.rate = 0.9;
+
+    speechSynthesis.speak(voz);
+}
+
+function falarPalavra(){
+
+    falar(palavraAtual);
+}
+
+iniciarRodada();
+
+</script>
+
+</body>
+</html>

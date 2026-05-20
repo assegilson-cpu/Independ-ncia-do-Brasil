@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo de Arrastar - Independência do Brasil</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(to bottom,#dff6ff,#ffffff);
+    text-align:center;
+}
+
+header{
+    background:#0b7a3b;
+    color:white;
+    padding:20px;
+    font-size:32px;
+    font-weight:bold;
+    box-shadow:0 2px 5px rgba(0,0,0,0.3);
+}
+
+.pontuacao{
+    margin-top:15px;
+    font-size:28px;
+    font-weight:bold;
+    color:#0b7a3b;
+}
+
+.instrucao{
+    margin:15px;
+    font-size:24px;
+    color:#123;
+    font-weight:bold;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    max-width:1400px;
+    margin:auto;
+    padding:20px;
+}
+
+.imagens,
+.alvos{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border:4px solid #f4b400;
+    border-radius:18px;
+    padding:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+.card img{
+    width:100%;
+    height:160px;
+    object-fit:contain;
+    cursor:grab;
+}
+
+.alvo{
+    min-height:200px;
+    border:4px dashed #0b7a3b;
+    border-radius:18px;
+    background:#f9fff9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px;
+    font-size:24px;
+    font-weight:bold;
+    color:#0b7a3b;
+    transition:0.2s;
+}
+
+.alvo.correto{
+    background:#d4ffd4;
+    border-color:#1b8f1b;
+}
+
+.alvo.errado{
+    background:#ffd6d6;
+    border-color:#d62828;
+}
+
+.mensagem{
+    margin:20px;
+    font-size:30px;
+    font-weight:bold;
+    color:#d62828;
+}
+
+.botao-audio{
+    margin-top:10px;
+    background:#f4b400;
+    border:none;
+    padding:12px 20px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.botao-audio:hover{
+    background:#d99b00;
+}
+
+.voltar{
+    margin:30px;
+}
+
+.voltar a{
+    text-decoration:none;
+    background:#0b7a3b;
+    color:white;
+    padding:15px 25px;
+    border-radius:12px;
+    font-weight:bold;
+}
+
+@media(max-width:900px){
+
+    .container{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>Jogo de Arrastar - Independência do Brasil</header>
+
+<div class="pontuacao">
+    ⭐ Pontuação: <span id="pontos">0</span>
+</div>
+
+<div class="instrucao">
+    Arraste o pictograma para o nome correto
+</div>
+
+<button class="botao-audio" onclick="falar('Arraste o pictograma para o nome correto')">
+🔊 Ouvir instrução
+</button>
+
+<div class="container">
+
+    <div class="imagens" id="imagens"></div>
+
+    <div class="alvos" id="alvos"></div>
+
+</div>
+
+<div class="mensagem" id="mensagem"></div>
+
+<div class="voltar">
+    <a href="index.html">⬅ Voltar para Index</a>
+</div>
+
+<script>
+
+const pictogramas = [
+
+{nome:"Brasil", imagem:"img (1).png"},
+{nome:"Caravela", imagem:"img (2).png"},
+{nome:"Império", imagem:"img (3).png"},
+{nome:"Dom Pedro", imagem:"img (4).png"},
+{nome:"Soldados", imagem:"img (5).png"},
+{nome:"Imperador", imagem:"img (6).png"},
+{nome:"Acordo", imagem:"img (7).png"},
+{nome:"Sino", imagem:"img (8).png"},
+{nome:"Documento", imagem:"img (9).png"},
+{nome:"Separação", imagem:"img (10).png"},
+{nome:"Palácio", imagem:"img (11).png"},
+{nome:"Bandeira", imagem:"img (12).png"},
+{nome:"Arara", imagem:"img (13).png"},
+{nome:"Napoleão", imagem:"img (14).png"},
+{nome:"Rainha", imagem:"img (15).png"},
+{nome:"José Bonifácio", imagem:"img (16).png"},
+{nome:"Bandeira Imperial", imagem:"img (17).png"},
+{nome:"Coroa", imagem:"img (18).png"},
+{nome:"Cetro", imagem:"img (19).png"},
+{nome:"Portugal", imagem:"img (20).png"},
+{nome:"Exército", imagem:"img (21).png"},
+{nome:"Independência", imagem:"img (22).png"},
+{nome:"Canhão", imagem:"img (23).png"},
+{nome:"Fogos", imagem:"img (24).png"},
+{nome:"Sol", imagem:"img (25).png"}
+
+];
+
+let pontos = 0;
+let rodadaAtual = [];
+
+function embaralhar(lista){
+
+    return lista.sort(() => Math.random() - 0.5);
+}
+
+function iniciarRodada(){
+
+    document.getElementById("mensagem").innerHTML = "";
+
+    rodadaAtual = embaralhar([...pictogramas]).slice(0,8);
+
+    const imagensDiv = document.getElementById("imagens");
+
+    const alvosDiv = document.getElementById("alvos");
+
+    imagensDiv.innerHTML = "";
+
+    alvosDiv.innerHTML = "";
+
+    const nomesEmbaralhados = embaralhar([...rodadaAtual]);
+
+    rodadaAtual.forEach((item, index) => {
+
+        const card = document.createElement("div");
+
+        card.className = "card";
+
+        card.innerHTML = `
+            <img src="${item.imagem}" 
+                 draggable="true"
+                 id="img${index}"
+                 alt="${item.nome}">
+        `;
+
+        const imagem = card.querySelector("img");
+
+        imagem.addEventListener("dragstart", (e)=>{
+
+            e.dataTransfer.setData("nome", item.nome);
+
+            falar(item.nome);
+        });
+
+        imagensDiv.appendChild(card);
+    });
+
+    nomesEmbaralhados.forEach((item)=>{
+
+        const alvo = document.createElement("div");
+
+        alvo.className = "alvo";
+
+        alvo.innerHTML = item.nome;
+
+        alvo.dataset.nome = item.nome;
+
+        alvo.onclick = () => falar(item.nome);
+
+        alvo.addEventListener("dragover", (e)=>{
+
+            e.preventDefault();
+        });
+
+        alvo.addEventListener("drop", (e)=>{
+
+            e.preventDefault();
+
+            const nomeArrastado = e.dataTransfer.getData("nome");
+
+            verificarResposta(nomeArrastado, alvo);
+        });
+
+        alvosDiv.appendChild(alvo);
+    });
+
+    falar("Nova rodada");
+}
+
+function verificarResposta(nomeArrastado, alvo){
+
+    if(alvo.dataset.nome === nomeArrastado){
+
+        alvo.classList.add("correto");
+
+        alvo.innerHTML = "✅ " + nomeArrastado;
+
+        pontos++;
+
+        document.getElementById("pontos").innerHTML = pontos;
+
+        falar("Muito bem! " + nomeArrastado);
+
+        removerImagem(nomeArrastado);
+
+        verificarFimRodada();
+
+    }else{
+
+        alvo.classList.add("errado");
+
+        falar("Tente novamente");
+
+        setTimeout(()=>{
+
+            alvo.classList.remove("errado");
+
+        },1000);
+    }
+}
+
+function removerImagem(nome){
+
+    const imagens = document.querySelectorAll(".card");
+
+    imagens.forEach(card=>{
+
+        const img = card.querySelector("img");
+
+        if(img.alt === nome){
+
+            card.style.opacity = "0.3";
+
+            img.draggable = false;
+        }
+    });
+}
+
+function verificarFimRodada(){
+
+    const corretos = document.querySelectorAll(".correto");
+
+    if(corretos.length === 8){
+
+        document.getElementById("mensagem").innerHTML =
+        "🎉 Rodada Completa!";
+
+        falar("Parabéns! Nova rodada iniciando");
+
+        setTimeout(()=>{
+
+            iniciarRodada();
+
+        },3000);
+    }
+}
+
+function falar(texto){
+
+    const voz = new SpeechSynthesisUtterance(texto);
+
+    voz.lang = "pt-BR";
+
+    voz.rate = 0.9;
+
+    speechSynthesis.cancel();
+
+    speechSynthesis.speak(voz);
+}
+
+iniciarRodada();
+
+</script>
+
+</body>
+</html>

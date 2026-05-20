@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Independência do Brasil</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(to bottom, #dff6ff, #ffffff);
+      text-align:center;
+    }
+
+    h1{
+      background:#0b7a3b;
+      color:white;
+      margin:0;
+      padding:20px;
+      font-size:32px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .painel{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+      gap:18px;
+      padding:25px;
+      max-width:1400px;
+      margin:auto;
+    }
+
+    .botao{
+      background:white;
+      border:4px solid #f4b400;
+      border-radius:18px;
+      padding:10px;
+      cursor:pointer;
+      transition:0.2s;
+      box-shadow:0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    .botao:hover{
+      transform:scale(1.05);
+      background:#fff9e6;
+    }
+
+    .botao img{
+      width:100%;
+      height:120px;
+      object-fit:contain;
+      border-radius:10px;
+    }
+
+    .legenda{
+      margin-top:8px;
+      font-weight:bold;
+      color:#123;
+      font-size:16px;
+    }
+
+    .voltar{
+      margin:30px;
+    }
+
+    .voltar a{
+      text-decoration:none;
+      background:#0b7a3b;
+      color:white;
+      padding:15px 25px;
+      border-radius:12px;
+      font-weight:bold;
+      transition:0.2s;
+      display:inline-block;
+    }
+
+    .voltar a:hover{
+      background:#095f2d;
+      transform:scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Independência do Brasil</h1>
+
+  <div class="painel">
+
+    <button class="botao" onclick="falar('Brasil')">
+      <img src="img (1).png" alt="Brasil">
+      <div class="legenda">Brasil</div>
+    </button>
+
+    <button class="botao" onclick="falar('Caravela')">
+      <img src="img (2).png" alt="Caravela">
+      <div class="legenda">Caravela</div>
+    </button>
+
+    <button class="botao" onclick="falar('Império Português')">
+      <img src="img (3).png" alt="Império Português">
+      <div class="legenda">Império Português</div>
+    </button>
+
+    <button class="botao" onclick="falar('Dom Pedro')">
+      <img src="img (4).png" alt="Dom Pedro">
+      <div class="legenda">Dom Pedro</div>
+    </button>
+
+    <button class="botao" onclick="falar('Soldados')">
+      <img src="img (5).png" alt="Soldados">
+      <div class="legenda">Soldados</div>
+    </button>
+
+    <button class="botao" onclick="falar('Imperador')">
+      <img src="img (6).png" alt="Imperador">
+      <div class="legenda">Imperador</div>
+    </button>
+
+    <button class="botao" onclick="falar('Acordo')">
+      <img src="img (7).png" alt="Acordo">
+      <div class="legenda">Acordo</div>
+    </button>
+
+    <button class="botao" onclick="falar('Sino')">
+      <img src="img (8).png" alt="Sino">
+      <div class="legenda">Sino</div>
+    </button>
+
+    <button class="botao" onclick="falar('Documento')">
+      <img src="img (9).png" alt="Documento">
+      <div class="legenda">Documento</div>
+    </button>
+
+    <button class="botao" onclick="falar('Separação')">
+      <img src="img (10).png" alt="Separação">
+      <div class="legenda">Separação</div>
+    </button>
+
+    <button class="botao" onclick="falar('Palácio')">
+      <img src="img (11).png" alt="Palácio">
+      <div class="legenda">Palácio</div>
+    </button>
+
+    <button class="botao" onclick="falar('Bandeira')">
+      <img src="img (12).png" alt="Bandeira">
+      <div class="legenda">Bandeira</div>
+    </button>
+
+    <button class="botao" onclick="falar('Arara')">
+      <img src="img (13).png" alt="Arara">
+      <div class="legenda">Arara</div>
+    </button>
+
+    <button class="botao" onclick="falar('Napoleão')">
+      <img src="img (14).png" alt="Napoleão">
+      <div class="legenda">Napoleão</div>
+    </button>
+
+    <button class="botao" onclick="falar('Rainha')">
+      <img src="img (15).png" alt="Rainha">
+      <div class="legenda">Rainha</div>
+    </button>
+
+    <button class="botao" onclick="falar('José Bonifácio')">
+      <img src="img (16).png" alt="José Bonifácio">
+      <div class="legenda">José Bonifácio</div>
+    </button>
+
+    <button class="botao" onclick="falar('Bandeira do Império')">
+      <img src="img (17).png" alt="Bandeira do Império">
+      <div class="legenda">Bandeira do Império</div>
+    </button>
+
+    <button class="botao" onclick="falar('Coroa')">
+      <img src="img (18).png" alt="Coroa">
+      <div class="legenda">Coroa</div>
+    </button>
+
+    <button class="botao" onclick="falar('Cetro')">
+      <img src="img (19).png" alt="Cetro">
+      <div class="legenda">Cetro</div>
+    </button>
+
+    <button class="botao" onclick="falar('Portugal')">
+      <img src="img (20).png" alt="Portugal">
+      <div class="legenda">Portugal</div>
+    </button>
+
+    <button class="botao" onclick="falar('Exército')">
+      <img src="img (21).png" alt="Exército">
+      <div class="legenda">Exército</div>
+    </button>
+
+    <button class="botao" onclick="falar('Independência')">
+      <img src="img (22).png" alt="Independência">
+      <div class="legenda">Independência</div>
+    </button>
+
+    <button class="botao" onclick="falar('Canhão')">
+      <img src="img (23).png" alt="Canhão">
+      <div class="legenda">Canhão</div>
+    </button>
+
+    <button class="botao" onclick="falar('Fogos de Artifício')">
+      <img src="img (24).png" alt="Fogos de Artifício">
+      <div class="legenda">Fogos de Artifício</div>
+    </button>
+
+    <button class="botao" onclick="falar('Sol')">
+      <img src="img (25).png" alt="Sol">
+      <div class="legenda">Sol</div>
+    </button>
+
+  </div>
+
+  <div class="voltar">
+    <a href="index.html">⬅ Voltar para Index</a>
+  </div>
+
+  <script>
+    function falar(texto){
+      const voz = new SpeechSynthesisUtterance(texto);
+      voz.lang = "pt-BR";
+      voz.rate = 0.9;
+      speechSynthesis.speak(voz);
+    }
+  </script>
+
+</body>
+</html>
